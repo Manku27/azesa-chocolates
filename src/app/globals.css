@@ -18,6 +18,10 @@ body {
   color: #1c1109;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -32,6 +36,12 @@ body {
 
 .jitter {
   animation: jitter 1.6s ease-in-out infinite;
+}
+
+/* Hover on jittering collage cards: stop the animation, straighten the tilt. */
+.hover-stop:hover {
+  animation: none !important;
+  --base-rot: 0deg !important;
 }
 
 @keyframes jitter {
@@ -52,3 +62,63 @@ body {
     transform: translate(0.5px, 0.75px) rotate(calc(var(--base-rot, 0deg) + 0.75deg));
   }
 }
+
+/* ---- Rakhi section animations ---- */
+.animate-float {
+  animation: float 5.5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float 7.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow,
+  .animate-twinkle {
+    animation: none !important;
+  }
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 2px solid rgba(28,17,9,0.25);
+  background: #fff;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: #1c1109;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.input::placeholder { color: rgba(28,17,9,0.35); }
+.input:focus { border-color: #1c1109; }
+
+.scroll-hide { scrollbar-width: none; -ms-overflow-style: none; }
+.scroll-hide::-webkit-scrollbar { display: none; }

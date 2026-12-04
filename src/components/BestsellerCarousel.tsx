@@ -1,8 +1,12 @@
-import Link from "next/link";
-import { products } from "@/data/products";
-import Button from "@/components/ui/Button";
+"use client";
 
-export default function BestsellerCarousel() {
+import Link from "next/link";
+import Image from "next/image";
+import type { CatalogProduct } from "@/lib/catalog";
+import Button from "@/components/ui/Button";
+import AddToCartButton from "@/components/AddToCartButton";
+
+export default function BestsellerCarousel({ products }: { products: CatalogProduct[] }) {
   return (
     <section className="pt-2 pb-8 bg-brand-cream">
       <div className="max-w-7xl mx-auto px-6">
@@ -21,22 +25,31 @@ export default function BestsellerCarousel() {
           </Button>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-6 md:gap-8 pb-4">
-          {products.map((product, i) => (
+        <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3 scroll-hide sm:gap-4 md:gap-5">
+          {products.filter((p) => p.image && p.type !== "hamper").slice(0, 6).map((product) => (
             <div
               key={product.id}
-              className="relative flex-shrink-0 group"
-              style={{ width: 140 }}
+              className="relative group w-[40%] shrink-0 snap-start sm:w-[28%] md:w-[20%] lg:w-[14%]"
             >
               <Link href={`/shop/${product.id}`} className="block cursor-pointer">
                 <div
-                  className="w-full rounded-2xl mb-2 overflow-hidden transition-transform duration-200 group-hover:scale-110"
-                  style={{
-                    height: 140,
-                    border: i === 1 ? `3px solid ${product.accentColor}` : "2px solid #1c110915",
-                    backgroundColor: "#f5f0e8",
-                  }}
-                >
+                                  className="w-full aspect-square rounded-2xl mb-2 overflow-hidden"
+                                  style={{
+                                    border: "2px solid #1c110915",
+                                    backgroundColor: "#ffffff",
+                                  }}
+                                >
+                                  {product.image ? (
+                                                                      <Image
+                                                                        src={product.image}
+                                                                        alt={product.name}
+                                                                        fill
+                                                                        sizes="200px"
+                                                                        loading="lazy"
+                                                                        decoding="async"
+                                                                        className="object-contain p-2 transition-transform duration-200 group-hover:scale-110 md:p-3"
+                                                                      />
+                                                                    ) : (
                   <div
                     className="w-full h-full flex flex-col items-center justify-center"
                     style={{ backgroundColor: product.accentColor + "20" }}
@@ -50,19 +63,21 @@ export default function BestsellerCarousel() {
                       </span>
                     </div>
                   </div>
+                  )}
                 </div>
-                <p className="font-heading text-brand-dark uppercase tracking-wide leading-tight" style={{ fontSize: 13 }}>
+                <p className="font-heading text-brand-dark uppercase tracking-wide leading-tight" style={{ fontSize: 14 }}>
                   {product.name}
                 </p>
-                <p className="text-brand-dark/40 text-sm mt-0.5">₹{product.price}</p>
+                <p className="text-brand-dark/65 text-sm mt-0.5">₹{product.price}</p>
               </Link>
 
-              <button
-                type="button"
-                className="absolute left-1/2 -translate-x-1/2 bottom-[52px] z-10 px-3 py-1.5 rounded-full border-2 border-brand-dark bg-brand-yellow text-brand-dark font-heading text-[10px] uppercase tracking-wide shadow-[2px_2px_0_0_#1c1109] whitespace-nowrap opacity-0 translate-y-1 pointer-events-none transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto"
-              >
-                Add to Cart
-              </button>
+              <AddToCartButton
+                              id={product.id}
+                              label="Add to Cart"
+                              compact
+                              availability={product.availability}
+                              className="absolute left-1/2 -translate-x-1/2 bottom-[56px] z-10 whitespace-nowrap"
+                            />
             </div>
           ))}
         </div>
